@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GYUYA STUDIO | 규야스튜디오 — 영상 프로덕션</title>
+  <meta name="description" content="인천·수도권 기반 영상 프로덕션 규야스튜디오. 브랜드 필름, 인터뷰, 행사 스케치, 멀티캠 팀 촬영, 현장 조명·디렉팅." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #0f0f0f;
+      --ink-2: #4a4a47;
+      --muted: #767672;
+      --line: #e4e4df;
+      --dark: #0c0c0c;
+      --dark-surface: #161616;
+      --dark-line: #282828;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 12, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-line);
+      color: #fff;
+    }
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: #c8c8c4;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: 7px 14px;
+      border: 1px solid #fff;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-cta:hover { background: #fff; color: var(--dark); }
+
+    /* Hero */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .hero-eyebrow {
+      font-family: "Barlow Condensed", sans-serif;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+      color: #9c9c96;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+    }
+    .hero-desc {
+      margin-top: 22px;
+      max-width: 580px;
+      font-size: 1.05rem;
+      color: #b8b8b2;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s, color 0.15s;
+    }
+    .btn-light { background: #fff; color: var(--dark); }
+    .btn-light:hover { opacity: 0.88; }
+    .btn-outline-light { border-color: #444; color: #fff; }
+    .btn-outline-light:hover { border-color: #fff; }
+
+    .hero-stats {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--dark-line);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .stat-num {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .stat-label {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #9c9c96;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .section-label {
+      font-family: "Barlow Condensed", sans-serif;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      max-width: 520px;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: transparent;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Works grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 22px;
+    }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: #b9b9b2;
+    }
+    .work-thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #141414;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .work-card:hover .work-thumb img { transform: scale(1.03); }
+    .work-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .work-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .work-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .work-role {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    /* Services */
+    .band {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      padding: 28px 24px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .service-index {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .gear-strip {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 0.92rem;
+    }
+    .gear-strip strong { font-weight: 700; }
+    .gear-strip span { color: var(--ink-2); }
+
+    /* Rates */
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      background: var(--surface);
+    }
+    .rate-table th,
+    .rate-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .rate-table th {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f4f4f1;
+    }
+    .rate-table td.price {
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .rate-table th.price { text-align: right; }
+    .rate-note {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Contact */
+    .contact-band {
+      background: var(--dark);
+      color: #fff;
+      padding: 80px 0 64px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--dark-line);
+      padding-top: 24px;
+    }
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 0.95rem;
+    }
+    .contact-item .label { color: #9c9c96; font-size: 0.86rem; }
+    .contact-item a:hover { text-decoration: underline; }
+    .ext-links {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer {
+      background: var(--dark);
+      color: #7c7c77;
+      border-top: 1px solid var(--dark-line);
+      padding: 24px 0 36px;
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .works-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 56px 0; }
+      .works-grid, .services-grid { grid-template-columns: 1fr; }
+      .rate-table th, .rate-table td { padding: 12px 10px; font-size: 0.88rem; }
+      .contact-item { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">GYUYA STUDIO</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#works">Works</a>
+        <a href="#services">Services</a>
+        <a href="#rates">Rates</a>
+        <a class="nav-cta" href="#contact">촬영 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">Video Production · Incheon / Seoul</p>
+        <h1>브랜드 필름부터 멀티캠 현장까지,<br />필요한 만큼 정확하게 찍습니다.</h1>
+        <p class="hero-desc">
+          규야스튜디오는 지상캠 촬영과 현장 조명·디렉팅을 중심으로 움직이는 영상 프로덕션입니다.
+          기본 1인 1캠부터 규모별 팀 멀티캠까지, 일정과 예산에 맞춰 깔끔하게 구성합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#works">대표 작업 보기</a>
+          <a class="btn btn-outline-light" href="#contact">일정·견적 문의</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">430+</div>
+            <div class="stat-label">누적 촬영 현장 (2024–2026)</div>
+          </div>
+          <div>
+            <div class="stat-num">1–N CAM</div>
+            <div class="stat-label">1인 촬영 ~ 팀 멀티캠 구성</div>
+          </div>
+          <div>
+            <div class="stat-num">SINCE 2023</div>
+            <div class="stat-label">규야스튜디오 (1인 사업자)</div>
+          </div>
+          <div>
+            <div class="stat-num">CAPITAL FREE</div>
+            <div class="stat-label">인천·서울·경기 출장비 무료</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works -->
+    <section id="works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Selected Works</p>
+            <h2 class="section-title">대표 작업</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="작업 카테고리 필터">
+            <button class="filter-btn active" data-filter="all" type="button">전체</button>
+            <button class="filter-btn" data-filter="brand" type="button">브랜드·커머셜</button>
+            <button class="filter-btn" data-filter="mv" type="button">뮤직비디오·방송</button>
+            <button class="filter-btn" data-filter="event" type="button">기업·행사</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Services</p>
+            <h2 class="section-title">할 수 있는 일</h2>
+          </div>
+          <p class="section-sub">
+            프로덕션·대행사 B2B 촬영 파트너십과 브랜드 직접 의뢰 모두 가능합니다.
+            촬영 외 후반 편집이 필요할 경우 별도 협의로 진행합니다.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-index">01</div>
+            <h3>브랜드 · 인터뷰 · 커머셜</h3>
+            <p>제품 홍보, 브랜드 유튜브, 인물 인터뷰, 바이럴 콘텐츠 등 안정적인 톤과 조명 세팅으로 촬영합니다.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-index">02</div>
+            <h3>멀티캠 팀 촬영 · 행사 스케치</h3>
+            <p>컨퍼런스, 팝업, 공연, 사내 행사 등 현장 규모에 맞춰 B/C캠 촬영감독과 함께 팀으로 대응합니다.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-index">03</div>
+            <h3>현장 디렉팅 · 드론 옵션</h3>
+            <p>현장 동선·인터뷰 디렉팅을 지원하며, 필요 시 상업용 드론 항공촬영을 옵션으로 추가할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="gear-strip">
+          <div><strong>주요 장비</strong> <span>Sony FX5 · FX3 · A7 V · DJI Osmo Action 4</span></div>
+          <div><strong>서브 옵션</strong> <span>DJI Air 3S (항공촬영 인허가 별도 협의)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rates -->
+    <section id="rates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">2026 Rate Guide</p>
+            <h2 class="section-title">촬영 단가 기준</h2>
+          </div>
+          <p class="section-sub">
+            B2B 파트너십 · 편집 제외 기준입니다. 회차·장비·팀 규모에 따라 맞춤 견적을 드립니다.
+          </p>
+        </div>
+
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>내용</th>
+              <th class="price">단가 (VAT 별도)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>기본 촬영 (반일)</td>
+              <td>1인 + 1캠 · 4시간 기준</td>
+              <td class="price">450,000원</td>
+            </tr>
+            <tr>
+              <td>기본 촬영 (종일)</td>
+              <td>1인 + 1캠 · 8시간 기준</td>
+              <td class="price">650,000원</td>
+            </tr>
+            <tr>
+              <td>시간 연장</td>
+              <td>기준 시간 초과 시</td>
+              <td class="price">80,000원 / 시간</td>
+            </tr>
+            <tr>
+              <td>서브 B캠 촬영감독</td>
+              <td>반일 35만 · 종일 50만</td>
+              <td class="price">350,000 ~ 500,000원</td>
+            </tr>
+            <tr>
+              <td>추가 카메라 / 조명·오디오</td>
+              <td>카메라 대당 / 조명·음향 세트 일당</td>
+              <td class="price">각 150,000원</td>
+            </tr>
+            <tr>
+              <td>현장 디렉팅</td>
+              <td>연출·현장 진행 지원</td>
+              <td class="price">150,000원 / 일</td>
+            </tr>
+            <tr>
+              <td>드론 촬영 (옵션)</td>
+              <td>1회 기준 · 인허가 별도 협의</td>
+              <td class="price">250,000원 / 회</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="rate-note">
+          ※ 인천·서울·경기 수도권 출장비 무료 (수도권 외 지역 실비 별도). 편집 및 후반 작업은 별도 협의입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-band">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-label" style="color:#9c9c96;">Contact</p>
+          <h2 class="section-title" style="color:#fff;">촬영 일정과 구성을<br />편하게 보내 주세요.</h2>
+          <p class="hero-desc" style="margin-top:16px;">
+            촬영 날짜, 장소, 예상 시간, 원하시는 캠 수만 보내 주시면 빠르게 가능 여부와 견적을 회신드립니다.
+          </p>
+          <div class="ext-links">
+            <a class="btn btn-light" href="mailto:hyeonline94@gmail.com">이메일 보내기</a>
+            <a class="btn btn-outline-light" href="https://gyuyastudio.notion.site/2026-4397feedf23981249bb8f18170ba4c95" target="_blank" rel="noopener">전체 노션 포트폴리오</a>
+            <a class="btn btn-outline-light" href="https://www.filmmakers.co.kr/crewProfiles/39448053" target="_blank" rel="noopener">필름메이커스</a>
+          </div>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="label">대표 · 촬영감독</span>
+            <span>이현규 (GYUYA STUDIO)</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">연락처</span>
+            <a href="tel:010-3321-3763">010-3321-3763</a>
+          </div>
+          <div class="contact-item">
+            <span class="label">이메일</span>
+            <a href="mailto:hyeonline94@gmail.com">hyeonline94@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="label">거점</span>
+            <span>인천광역시 남동구 구월동 (수도권 전역 출장)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 GYUYA STUDIO. All rights reserved.</span>
+      <span>Ground Camera · Lighting · Directing · Drone Option</span>
+    </div>
+  </footer>
+
+  <script>
+    const WORKS = [
+      {
+        title: "SM Classics · 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
+        client: "SM Classics / 몽구스 미디어 랩",
+        date: "2026",
+        cat: "mv",
+        role: "B Cam Director",
+        yt: "DksdGGXeGIY"
+      },
+      {
+        title: "세스크멘슬 X 노브랜드 | 노코멘트 15화",
+        client: "노브랜드 / 와니니",
+        date: "2026",
+        cat: "brand",
+        role: "촬영 디렉팅",
+        yt: "XlUlBSbZqrQ"
+      },
+      {
+        title: "우리 가게에 AI가 왔다 | 빨래집사",
+        client: "네이버 커넥트재단 / 몽구스 미디어 랩",
+        date: "2026",
+        cat: "brand",
+        role: "촬영팀 참여",
+        yt: "lQH1yG450dw"
+      },
+      {
+        title: "2026 QUIZ ON KOREA [4K]",
+        client: "KBS WORLD TV",
+        date: "2026",
+        cat: "mv",
+        role: "촬영팀 참여",
+        yt: "bDn45Y9e7Sc"
+      },
+      {
+        title: "Got the Spot — 여수 EP.01",
+        client: "KBS WORLD TV",
+        date: "2026",
+        cat: "mv",
+        role: "촬영",
+        yt: "ahfzelECHWY"
+      },
+      {
+        title: "하루잇문학 시선을 잇다 EP.01",
+        client: "교보생명 / 기글",
+        date: "2026",
+        cat: "brand",
+        role: "촬영",
+        yt: "uAz-AZeCb0Y"
+      },
+      {
+        title: "우리금융 어린이날 | 우리 드림 스포츠데이",
+        client: "우리금융그룹 / 리스펙블랙",
+        date: "2026",
+        cat: "event",
+        role: "행사 스케치 촬영",
+        yt: "K-raAv6H6fM"
+      },
+      {
+        title: "공항에서 집까지 '모셔드림'카 EP.01",
+        client: "씨엔모터스 / 몽구스 미디어 랩",
+        date: "2026",
+        cat: "brand",
+        role: "촬영",
+        yt: "tkgohE6ymtM"
+      },
+      {
+        title: "선진 퇴근클럽 EP.01–03",
+        client: "선진 / 리스펙블랙",
+        date: "2025",
+        cat: "event",
+        role: "촬영",
+        yt: "QQsycKKMKMY"
+      }
+    ];
+
+    const grid = document.getElementById("worksGrid");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    function render(filter = "all") {
+      const list = filter === "all" ? WORKS : WORKS.filter(w => w.cat === filter);
+      grid.innerHTML = list.map(w => `
+        <a class="work-card" href="https://youtu.be/${w.yt}" target="_blank" rel="noopener">
+          <div class="work-thumb">
+            <img src="https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg" alt="${w.title}" loading="lazy" />
+          </div>
+          <div class="work-body">
+            <div class="work-meta">
+              <span>${w.client}</span>
+              <span>${w.date}</span>
+            </div>
+            <h3 class="work-title">${w.title}</h3>
+            <div class="work-role">${w.role}</div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.filter);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
