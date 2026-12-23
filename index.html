@@ -8,385 +8,196 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafaf8;
-      --surface: #ffffff;
-      --ink: #0f0f0f;
-      --ink-2: #4a4a47;
-      --muted: #767672;
-      --line: #e4e4df;
-      --dark: #0c0c0c;
-      --dark-surface: #161616;
-      --dark-line: #282828;
-      --max: 1120px;
+      --bg: #080808;
+      --bg-2: #0d0d0d;
+      --ink: #f4f4f4;
+      --ink-2: #a8a8a8;
+      --muted: #6f6f6f;
+      --dim: #4c4c4c;
+      --line: #1b1b1b;
+      --line-2: #2c2c2c;
+      --line-3: #454545;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Archivo", "Pretendard", sans-serif;
+      --kr: "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans CJK KR", sans-serif;
+      --wrap: 1360px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       background: var(--bg);
       color: var(--ink);
+      font-family: var(--kr);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    img { display: block; width: 100%; }
+    img { display: block; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+    .mono { font-family: var(--mono); }
+    ::selection { background: #f4f4f4; color: #080808; }
 
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    /* Header */
+    header { position: sticky; top: 0; z-index: 60; background: rgba(8, 8, 8, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 12px; font-family: var(--sans); font-weight: 600; font-size: 12.5px; letter-spacing: 0.26em; color: var(--ink); white-space: nowrap; }
+    .brand .sub { font-family: var(--mono); font-weight: 400; font-size: 9px; letter-spacing: 0.18em; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2); transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { border: 1px solid var(--line-3); color: var(--ink) !important; padding: 8px 18px; border-radius: 999px; transition: background .15s, color .15s, border-color .15s !important; }
+    .nav-cta:hover { background: var(--ink); border-color: var(--ink); color: #080808 !important; }
 
-    /* Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(12, 12, 12, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--dark-line);
-      color: #fff;
-    }
-    .nav {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-family: "Barlow Condensed", "Pretendard", sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.9rem;
-      color: #c8c8c4;
-    }
-    .nav-links a:hover { color: #fff; }
-    .nav-cta {
-      padding: 7px 14px;
-      border: 1px solid #fff;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-cta:hover { background: #fff; color: var(--dark); }
+    /* Hero — extreme whitespace monochrome */
+    .hero { padding: 104px 0 84px; }
+    .kicker { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); }
+    .kicker::before { content: ""; width: 28px; height: 1px; background: var(--line-3); }
+    .kicker b { font-weight: 400; color: var(--muted); }
+    h1 { font-family: var(--kr); font-weight: 300; font-size: clamp(2.5rem, 4.5vw, 4.2rem); line-height: 1.16; letter-spacing: -0.045em; margin-top: 28px; color: var(--ink); }
+    h1 .b { display: block; color: #7c7c7c; }
+    h1 strong { font-weight: 600; }
+    .hero-d { margin-top: 30px; max-width: 580px; font-size: 15px; line-height: 1.8; color: var(--ink-2); font-weight: 300; }
+    .hero-a { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line-3); border-radius: 999px; cursor: pointer; transition: all .18s; white-space: nowrap; }
+    .btn-solid { background: var(--ink); color: #080808; border-color: var(--ink); }
+    .btn-solid:hover { background: #fff; border-color: #fff; }
+    .btn-ghost { color: var(--ink); background: transparent; }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .specbar { margin-top: 88px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sitem { padding: 22px 28px 0 0; border-left: 1px solid var(--line); padding-left: 28px; }
+    .sitem:first-child { border-left: 0; padding-left: 0; }
+    .sitem .k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .sitem .n { font-family: var(--sans); font-weight: 500; font-size: 26px; letter-spacing: 0.03em; margin-top: 8px; color: var(--ink); }
+    .sitem .l { font-size: 12px; line-height: 1.5; color: var(--ink-2); margin-top: 4px; font-weight: 300; }
 
-    /* Hero */
-    .hero {
-      background: var(--dark);
-      color: #fff;
-      padding: 96px 0 88px;
-      border-bottom: 1px solid var(--dark-line);
-    }
-    .hero-eyebrow {
-      font-family: "Barlow Condensed", sans-serif;
-      letter-spacing: 0.18em;
-      font-size: 0.85rem;
-      color: #9c9c96;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      max-width: 780px;
-    }
-    .hero-desc {
-      margin-top: 22px;
-      max-width: 580px;
-      font-size: 1.05rem;
-      color: #b8b8b2;
-      line-height: 1.7;
-    }
-    .hero-actions {
-      margin-top: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 22px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: opacity 0.15s, background 0.15s, color 0.15s;
-    }
-    .btn-light { background: #fff; color: var(--dark); }
-    .btn-light:hover { opacity: 0.88; }
-    .btn-outline-light { border-color: #444; color: #fff; }
-    .btn-outline-light:hover { border-color: #fff; }
+    /* Clients — capsule wall */
+    .clients { border-top: 1px solid var(--line); padding: 60px 0 60px; }
+    .clients-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .sec-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+    .sec-label::before { content: "[ "; color: var(--dim); }
+    .sec-label::after { content: " ]"; color: var(--dim); }
+    .clients-meta { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .clients-meta b { color: var(--ink-2); font-weight: 500; }
+    .wall { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .pill { appearance: none; background: transparent; border: 1px solid #272727; border-radius: 999px; padding: 9px 12px 9px 20px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: all .18s; white-space: nowrap; font-family: var(--kr); font-size: 13.5px; font-weight: 400; letter-spacing: -0.015em; color: #9a9a9a; }
+    .pill .cnt { font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: 0.04em; color: #626262; }
+    .pill.multi { border-color: #4a4a4a; color: var(--ink); font-weight: 600; padding-right: 10px; }
+    .pill.multi .cnt { background: var(--ink); color: #080808; border-radius: 999px; padding: 2px 8px; font-weight: 600; font-size: 10.5px; }
+    .pill:hover, .pill.active { background: var(--ink); border-color: var(--ink); color: #080808; }
+    .pill:hover .cnt, .pill.active .cnt { color: #080808; }
+    .pill.multi:hover .cnt, .pill.multi.active .cnt { background: #080808; color: var(--ink); }
+    .pill .sub { font-size: 10.5px; color: var(--muted); margin-left: -6px; font-weight: 400; }
+    .pill.multi:hover .sub, .pill.multi.active .sub, .pill:hover .sub, .pill.active .sub { color: #555; }
+    .groups { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+    .glabel { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+    .chip { appearance: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 11.5px; font-weight: 400; color: var(--ink-2); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; transition: all .15s; white-space: nowrap; }
+    .chip b { font-family: var(--mono); font-weight: 500; font-size: 9px; letter-spacing: 0.04em; color: var(--muted); }
+    .chip:hover { border-color: var(--line-3); color: var(--ink); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #080808; }
+    .chip.active b { color: #080808; opacity: .6; }
+    .notice { margin-top: 18px; font-size: 10.5px; line-height: 1.5; color: var(--muted); letter-spacing: 0.005em; }
 
-    .hero-stats {
-      margin-top: 64px;
-      padding-top: 32px;
-      border-top: 1px solid var(--dark-line);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-    .stat-num {
-      font-family: "Barlow Condensed", "Pretendard", sans-serif;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.1;
-    }
-    .stat-label {
-      margin-top: 6px;
-      font-size: 0.85rem;
-      color: #9c9c96;
-    }
+    /* Works */
+    .works { border-top: 1px solid var(--line); padding: 66px 0 96px; scroll-margin-top: 66px; }
+    .works-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .works-title { font-family: var(--kr); font-weight: 500; font-size: 48px; line-height: 1.1; letter-spacing: -0.045em; margin-top: 12px; }
+    .works-title sup { font-family: var(--mono); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--muted); vertical-align: super; margin-left: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 26px; }
+    .tab { appearance: none; background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 8px 0; font-family: var(--kr); font-size: 13px; font-weight: 400; color: var(--muted); cursor: pointer; transition: all .15s; }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .result-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .result-line b { color: var(--ink); font-weight: 500; }
+    .fstate { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 400; margin-left: 10px; }
+    .reset { appearance: none; background: none; border: 0; padding: 0 0 1px; border-bottom: 1px solid var(--line-3); font-family: var(--mono); font-size: 10px; color: var(--ink); cursor: pointer; }
 
-    /* Sections */
-    section { padding: 80px 0; }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-    .section-label {
-      font-family: "Barlow Condensed", sans-serif;
-      letter-spacing: 0.16em;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .section-sub {
-      font-size: 0.95rem;
-      color: var(--ink-2);
-      max-width: 520px;
-    }
-
-    /* Filter tabs */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-btn {
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-family: inherit;
-      font-weight: 500;
-      color: var(--ink-2);
-      background: transparent;
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .filter-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Works grid */
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px 22px;
-    }
-    .work-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-    .work-card:hover {
-      transform: translateY(-3px);
-      border-color: #b9b9b2;
-    }
-    .work-thumb {
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #141414;
-    }
-    .work-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    .work-card:hover .work-thumb img { transform: scale(1.03); }
-    .work-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .work-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .work-title {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-    }
-    .work-role {
-      margin-top: auto;
-      padding-top: 8px;
-      font-size: 0.84rem;
-      color: var(--ink-2);
-    }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; margin-top: 32px; }
+    .card { display: flex; flex-direction: column; min-width: 0; transition: transform .2s; }
+    .card:hover { transform: translateY(-3px); }
+    .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #101010; border: 1px solid #212121; }
+    .thumb::after { content: "FRAME " attr(data-n); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; color: #3a3a3a; background: repeating-linear-gradient(135deg, #0f0f0f 0 10px, #141414 10px 20px); }
+    .thumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(1.06) brightness(.9); transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .35s; }
+    .card:hover .thumb img { transform: scale(1.04); filter: saturate(1) contrast(1.06) brightness(1); }
+    .card:hover .thumb { border-color: #3d3d3d; }
+    .thumb .num { position: absolute; z-index: 2; left: 0; top: 0; background: rgba(8, 8, 8, 0.72); backdrop-filter: blur(4px); padding: 5px 8px; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; color: var(--ink); }
+    .thumb .code { position: absolute; z-index: 2; right: 0; bottom: 0; background: rgba(8, 8, 8, 0.72); backdrop-filter: blur(4px); padding: 5px 8px; font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.12em; color: #c4c4c4; }
+    .cbody { padding: 14px 2px 0; display: flex; flex-direction: column; flex: 1; }
+    .cmeta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .cmeta .cl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card h3 { font-family: var(--kr); font-weight: 500; font-size: 15.5px; line-height: 1.48; letter-spacing: -0.02em; margin-top: 7px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 46px; }
+    .cfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .cfoot .ar { color: var(--dim); transition: color .15s; }
+    .card:hover .cfoot .ar { color: var(--ink); }
+    .empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
     /* Services */
-    .band {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .service-card {
-      padding: 28px 24px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .service-index {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .service-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .service-card p {
-      font-size: 0.92rem;
-      color: var(--ink-2);
-      line-height: 1.65;
-    }
-    .gear-strip {
-      margin-top: 28px;
-      padding: 20px 24px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      font-size: 0.92rem;
-    }
-    .gear-strip strong { font-weight: 700; }
-    .gear-strip span { color: var(--ink-2); }
+    .services { border-top: 1px solid var(--line); padding: 66px 0 72px; background: var(--bg-2); }
+    .svc-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: end; }
+    .svc-top > div { grid-column: span 5; }
+    .svc-top h2 { font-family: var(--kr); font-weight: 500; font-size: 44px; line-height: 1.12; letter-spacing: -0.045em; margin-top: 12px; }
+    .svc-top p { grid-column: 6 / span 7; font-size: 14px; line-height: 1.8; color: var(--ink-2); font-weight: 300; }
+    .sheet { margin-top: 34px; border-top: 1px solid var(--line); }
+    .srow { display: grid; grid-template-columns: 80px minmax(0, 3.4fr) minmax(0, 5.6fr); gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .srow .no { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--muted); }
+    .srow h3 { font-family: var(--kr); font-weight: 500; font-size: 21px; letter-spacing: -0.03em; }
+    .srow p { font-size: 13.5px; line-height: 1.72; color: var(--ink-2); font-weight: 300; }
+    .gear { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+    .gcell .k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .gcell .lk { font-size: 13.5px; font-weight: 500; margin-top: 8px; color: var(--ink); }
+    .gcell .v { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 4px; font-weight: 300; }
 
     /* Contact */
-    .contact-band {
-      background: var(--dark);
-      color: #fff;
-      padding: 80px 0 64px;
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 40px;
-      align-items: start;
-    }
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      border-top: 1px solid var(--dark-line);
-      padding-top: 24px;
-    }
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--dark-line);
-      font-size: 0.95rem;
-    }
-    .contact-item .label { color: #9c9c96; font-size: 0.86rem; }
-    .contact-item a:hover { text-decoration: underline; }
-    .ext-links {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    footer {
-      background: var(--dark);
-      color: #7c7c77;
-      border-top: 1px solid var(--dark-line);
-      padding: 24px 0 36px;
-      font-size: 0.82rem;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .contact { border-top: 1px solid var(--line); padding: 76px 0 72px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px; align-items: start; }
+    .contact-l { grid-column: span 7; }
+    .contact h2 { font-family: var(--kr); font-weight: 300; font-size: 50px; line-height: 1.2; letter-spacing: -0.045em; margin-top: 14px; }
+    .contact h2 strong { font-weight: 500; }
+    .contact .lead { font-size: 14.5px; line-height: 1.78; color: var(--ink-2); margin-top: 18px; max-width: 480px; font-weight: 300; }
+    .ext-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .contact-r { grid-column: 9 / span 4; border-top: 1px solid var(--line); }
+    .citem { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .citem .k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .citem a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 30px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .works-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1080px) {
+      .hero { padding: 80px 0 64px; }
+      .specbar { grid-template-columns: 1fr; }
+      .sitem { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+      .sitem:first-child { border-top: 0; margin-top: 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .svc-top > div, .svc-top p { grid-column: 1 / -1; }
+      .gear { grid-template-columns: 1fr; gap: 18px; }
+      .contact-l, .contact-r { grid-column: 1 / -1; }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 760px) {
+      .wrap { padding: 0 18px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 64px 0 56px; }
-      section { padding: 56px 0; }
-      .works-grid, .services-grid { grid-template-columns: 1fr; }
-      .contact-item { flex-direction: column; gap: 4px; }
+      .brand .sub { display: none; }
+      h1 { font-size: 2.1rem; }
+      .pill { font-size: 12.5px; padding: 8px 10px 8px 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .works-title { font-size: 36px; }
+      .srow { grid-template-columns: 44px 1fr; } .srow p { grid-column: 2; }
+      .contact h2, .svc-top h2 { font-size: 32px; }
+      .tabs { gap: 18px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a class="brand" href="#top">GYUYA STUDIO</a>
+    <div class="wrap nav">
+      <a class="brand" href="#top">GYUYA STUDIO <span class="sub">VIDEO PRODUCTION</span></a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#works">Works</a>
+        <a href="#clients">Clients</a>
         <a href="#services">Services</a>
         <a class="nav-cta" href="#contact">촬영 문의</a>
       </nav>
@@ -396,385 +207,206 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="container">
-        <p class="hero-eyebrow">Video Production · Korea &amp; Worldwide</p>
-        <h1>브랜드 필름부터 멀티캠 현장까지,<br />필요한 만큼 정확하게 찍습니다.</h1>
-        <p class="hero-desc">
+      <div class="wrap">
+        <p class="kicker">[ REEL 2026 ] <b>VIDEO PRODUCTION · KOREA &amp; WORLDWIDE</b></p>
+        <h1><span class="b">브랜드 필름부터 멀티캠 현장까지,</span><strong>필요한 만큼 정확하게 찍습니다.</strong></h1>
+        <p class="hero-d">
           규야스튜디오는 지상캠 촬영과 현장 조명·디렉팅을 중심으로 움직이는 영상 프로덕션입니다.
           기본 1인 1캠부터 규모별 팀 멀티캠까지, 일정과 예산에 맞춰 깔끔하게 구성합니다.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="#works">대표 작업 보기</a>
-          <a class="btn btn-outline-light" href="#contact">일정·견적 문의</a>
+        <div class="hero-a">
+          <a class="btn btn-solid" href="#works">대표 작업 보기</a>
+          <a class="btn btn-ghost" href="#contact">일정·견적 문의 →</a>
         </div>
-        <div class="hero-stats">
-          <div>
-            <div class="stat-num">SINCE 2015</div>
-            <div class="stat-label">영상 경력 (규야스튜디오 2023 설립)</div>
-          </div>
-          <div>
-            <div class="stat-num">1–N CAM</div>
-            <div class="stat-label">1인 촬영 ~ 팀 멀티캠 구성</div>
-          </div>
-          <div>
-            <div class="stat-num">WORLDWIDE</div>
-            <div class="stat-label">수도권 무료 · 전국·해외 출장</div>
-          </div>
+        <div class="specbar">
+          <div class="sitem"><div class="k">Experience</div><div class="n">SINCE 2015</div><div class="l">영상 경력 (규야스튜디오 2023 설립)</div></div>
+          <div class="sitem"><div class="k">Crew</div><div class="n">1–N CAM</div><div class="l">1인 촬영 ~ 팀 멀티캠 구성</div></div>
+          <div class="sitem"><div class="k">Coverage</div><div class="n">WORLDWIDE</div><div class="l">수도권 무료 · 전국·해외 출장</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Works -->
-    <section id="works">
-      <div class="container">
-        <div class="section-head">
+    <!-- Selected Clients -->
+    <section class="clients" id="clients">
+      <div class="wrap">
+        <div class="clients-head">
+          <p class="sec-label">Selected Clients</p>
+          <p class="clients-meta"><b>22 BRANDS — 27 WORKS</b> · 클릭하면 해당 기업의 작업만 표시</p>
+        </div>
+        <div class="wall" id="wall"></div>
+        <div class="groups" id="groups"><span class="glabel">GROUP</span></div>
+        <p class="notice">※ 표기된 브랜드명은 공개된 참여 프로젝트 기준이며, 각 상표권은 해당 기업에 귀속됩니다.</p>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section class="works" id="works">
+      <div class="wrap">
+        <div class="works-head">
           <div>
-            <p class="section-label">Selected Works</p>
-            <h2 class="section-title">대표 작업</h2>
+            <p class="sec-label">Selected Works</p>
+            <h2 class="works-title">대표 작업<sup id="countSup">27</sup></h2>
           </div>
-          <div class="filters" role="tablist" aria-label="작업 카테고리 필터">
-            <button class="filter-btn active" data-filter="all" type="button">전체</button>
-            <button class="filter-btn" data-filter="brand" type="button">브랜드·커머셜</button>
-            <button class="filter-btn" data-filter="mv" type="button">공연·MV·방송</button>
-            <button class="filter-btn" data-filter="event" type="button">기업·행사</button>
+          <div class="tabs" id="tabs" role="tablist" aria-label="작업 카테고리 필터">
+            <button class="tab active" data-cat="all" type="button">전체</button>
+            <button class="tab" data-cat="brand" type="button">브랜드·커머셜</button>
+            <button class="tab" data-cat="mv" type="button">공연·MV·방송</button>
+            <button class="tab" data-cat="event" type="button">기업·행사</button>
           </div>
         </div>
-
-        <div class="works-grid" id="worksGrid"></div>
+        <div class="result-line">
+          <span>&gt; <b id="resultCount">27 WORKS</b> <span class="fstate" id="filterState"></span></span>
+          <span>Archive 2024 — 2026 · Selected Works</span>
+        </div>
+        <div class="grid" id="grid"></div>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services" class="band">
-      <div class="container">
-        <div class="section-head">
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="svc-top">
           <div>
-            <p class="section-label">Services</p>
-            <h2 class="section-title">할 수 있는 일</h2>
+            <p class="sec-label">Services</p>
+            <h2>할 수 있는 일</h2>
           </div>
-          <p class="section-sub">
+          <p>
             프로덕션·대행사 B2B 촬영 파트너십과 브랜드 직접 의뢰 모두 가능합니다.
             편집·후반 작업은 제휴 업체를 통해 진행하며, 기획·촬영·편집을 묶은 턴키 전체 제작도 가능합니다.
           </p>
         </div>
-
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-index">01</div>
+        <div class="sheet">
+          <div class="srow">
+            <div class="no">01</div>
             <h3>브랜드 · 인터뷰 · 커머셜</h3>
             <p>제품 홍보, 브랜드 유튜브, 인물 인터뷰, 바이럴 콘텐츠 등 안정적인 톤과 조명 세팅으로 촬영합니다.</p>
           </div>
-          <div class="service-card">
-            <div class="service-index">02</div>
+          <div class="srow">
+            <div class="no">02</div>
             <h3>멀티캠 팀 촬영 · 행사 스케치</h3>
             <p>컨퍼런스, 팝업, 공연, 사내 행사 등 현장 규모에 맞춰 B/C캠 촬영감독과 함께 팀으로 대응합니다.</p>
           </div>
-          <div class="service-card">
-            <div class="service-index">03</div>
+          <div class="srow">
+            <div class="no">03</div>
             <h3>현장 디렉팅 · 드론 옵션</h3>
             <p>현장 동선·인터뷰 디렉팅을 지원하며, 필요 시 상업용 드론 항공촬영을 옵션으로 추가할 수 있습니다.</p>
           </div>
         </div>
-
-        <div class="gear-strip">
-          <div><strong>주요 장비</strong> <span>Sony FX5 · A7 V · DJI Osmo Action 4 외 추가장비</span></div>
-          <div><strong>서브 옵션</strong> <span>DJI Air 3S (항공촬영 인허가 별도 협의)</span></div>
-          <div><strong>턴키 · 편집</strong> <span>제휴 후반 업체 협업으로 촬영~편집 전체 제작 대응</span></div>
+        <div class="gear">
+          <div class="gcell"><div class="k">GEAR</div><div class="lk">주요 장비</div><div class="v">Sony FX5 · A7 V · DJI Osmo Action 4 외 추가장비</div></div>
+          <div class="gcell"><div class="k">OPTION</div><div class="lk">서브 옵션</div><div class="v">DJI Air 3S (항공촬영 인허가 별도 협의)</div></div>
+          <div class="gcell"><div class="k">TURNKEY</div><div class="lk">턴키 · 편집</div><div class="v">제휴 후반 업체 협업으로 촬영~편집 전체 제작 대응</div></div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact-band">
-      <div class="container contact-grid">
-        <div>
-          <p class="section-label" style="color:#9c9c96;">Contact</p>
-          <h2 class="section-title" style="color:#fff;">촬영 일정과 구성을<br />편하게 보내 주세요.</h2>
-          <p class="hero-desc" style="margin-top:16px;">
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-l">
+          <p class="sec-label">Contact</p>
+          <h2>촬영 일정과 구성을<br /><strong>편하게 보내 주세요.</strong></h2>
+          <p class="lead">
             촬영 날짜, 장소, 예상 시간, 원하시는 캠 수만 보내 주시면 빠르게 가능 여부와 견적을 회신드립니다.
           </p>
           <div class="ext-links">
-            <a class="btn btn-light" href="mailto:hyeonline94@gmail.com">이메일 보내기</a>
-            <a class="btn btn-outline-light" href="https://gyuyastudio.notion.site/2026-4397feedf23981249bb8f18170ba4c95" target="_blank" rel="noopener">전체 노션 포트폴리오</a>
-            <a class="btn btn-outline-light" href="https://www.filmmakers.co.kr/crewProfiles/39448053" target="_blank" rel="noopener">필름메이커스</a>
+            <a class="btn btn-solid" href="mailto:hyeonline94@gmail.com">이메일 보내기 →</a>
+            <a class="btn btn-ghost" href="https://gyuyastudio.notion.site/2026-4397feedf23981249bb8f18170ba4c95" target="_blank" rel="noopener">전체 노션 포트폴리오 ↗</a>
+            <a class="btn btn-ghost" href="https://www.filmmakers.co.kr/crewProfiles/39448053" target="_blank" rel="noopener">필름메이커스 ↗</a>
           </div>
         </div>
-        <div class="contact-list">
-          <div class="contact-item">
-            <span class="label">대표 · 촬영감독</span>
-            <span>이현규 (GYUYA STUDIO)</span>
-          </div>
-          <div class="contact-item">
-            <span class="label">이메일</span>
-            <a href="mailto:hyeonline94@gmail.com">hyeonline94@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <span class="label">거점</span>
-            <span>인천광역시 남동구 구월동 (전국 · 해외 출장)</span>
-          </div>
+        <div class="contact-r">
+          <div class="citem"><span class="k">대표 · 촬영감독</span><span>이현규 (GYUYA STUDIO)</span></div>
+          <div class="citem"><span class="k">이메일</span><a href="mailto:hyeonline94@gmail.com">hyeonline94@gmail.com</a></div>
+          <div class="citem"><span class="k">거점</span><span>인천광역시 남동구 구월동 (전국 · 해외 출장)</span></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
+    <div class="wrap foot-in">
       <span>© 2026 GYUYA STUDIO. All rights reserved.</span>
       <span>Ground Camera · Lighting · Directing · Drone Option</span>
     </div>
   </footer>
 
+  <script id="data" type="application/json">{"works": [{"n": 1, "title": "SM Classics · 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV", "client": "SM Classics / 몽구스 미디어 랩", "date": "2026", "cat": "mv", "role": "B Cam Director", "yt": "DksdGGXeGIY", "brand": "smclassics", "group": "broadcast"}, {"n": 2, "title": "더샵 X 유키 구라모토 | 피아노 명곡 LIVE 플레이리스트", "client": "THE SHARP (더샵TV)", "date": "공연", "cat": "mv", "role": "촬영감독", "yt": "wXq2o-RCtmQ", "brand": "posco", "group": "posco"}, {"n": 3, "title": "더샵 집콘서트 | 김필 (Kim Feel) 라이브", "client": "THE SHARP (더샵TV)", "date": "공연", "cat": "mv", "role": "촬영감독", "yt": "1K1pjQXQX4E", "brand": "posco", "group": "posco"}, {"n": 4, "title": "더샵 집콘서트 | 펀치 (Punch) 라이브", "client": "THE SHARP (더샵TV)", "date": "공연", "cat": "mv", "role": "촬영감독", "yt": "1E7Q-_eCptM", "brand": "posco", "group": "posco"}, {"n": 5, "title": "현대엔지니어링 HEC心 STAGE | 허각 라이브", "client": "현대엔지니어링", "date": "공연", "cat": "mv", "role": "촬영감독", "yt": "mA4iagdv30k", "brand": "hec", "group": "hyundai"}, {"n": 6, "title": "힐스테이트 가을 라이브 | 노을 & 경서", "client": "현대엔지니어링", "date": "공연", "cat": "mv", "role": "촬영감독", "yt": "hnu64XWKo_Y", "brand": "hec", "group": "hyundai"}, {"n": 7, "title": "미국 자동차 시장의 핵심 거점, 현대트랜시스 미주법인", "client": "현대트랜시스", "date": "다큐", "cat": "brand", "role": "촬영감독", "yt": "MAma8g-fY-4", "brand": "htrans", "group": "hyundai"}, {"n": 8, "title": "Q디펜스 — K9 자주포 토크쇼", "client": "한화에어로스페이스", "date": "토크", "cat": "brand", "role": "촬영감독", "yt": "vRCLgKHMKPY", "brand": "hanwha", "group": "skhh"}, {"n": 9, "title": "더샵갤러리 2.0 미디어 파사드", "client": "THE SHARP (더샵TV)", "date": "스케치", "cat": "event", "role": "촬영감독", "yt": "GuznCZmaPyU", "brand": "posco", "group": "posco"}, {"n": 10, "title": "PLAVE 4th Mini Album 'Caligo Pt.2' POP-UP STORE 현장 스케치", "client": "THE HYUNDAI SEOUL / 몽구스 미디어 랩", "date": "2026", "cat": "event", "role": "현장 스케치 촬영", "yt": "aydElbd0z_o", "brand": "plave", "group": "broadcast"}, {"n": 11, "title": "2026 QUIZ ON KOREA [4K]", "client": "KBS WORLD TV", "date": "2026", "cat": "mv", "role": "촬영팀 참여", "yt": "bDn45Y9e7Sc", "brand": "kbs", "group": "broadcast"}, {"n": 12, "title": "Got the Spot — 여수 EP.01", "client": "KBS WORLD TV", "date": "2026", "cat": "mv", "role": "촬영", "yt": "ahfzelECHWY", "brand": "kbs", "group": "broadcast"}, {"n": 13, "title": "세스크멘슬 X 노브랜드 | 노코멘트 15화", "client": "노브랜드 / 와니니", "date": "2026", "cat": "brand", "role": "촬영 디렉팅", "yt": "XlUlBSbZqrQ", "brand": "nobrand", "group": "food"}, {"n": 14, "title": "우리 가게에 AI가 왔다 | 빨래집사", "client": "네이버 커넥트재단 / 몽구스 미디어 랩", "date": "2026", "cat": "brand", "role": "촬영팀 참여", "yt": "lQH1yG450dw", "brand": "naver", "group": "corp"}, {"n": 15, "title": "하루잇문학 시선을 잇다 EP.01", "client": "교보생명 / 기글", "date": "2026", "cat": "brand", "role": "촬영", "yt": "uAz-AZeCb0Y", "brand": "kyobo", "group": "finance"}, {"n": 16, "title": "우리금융 어린이날 | 우리 드림 스포츠데이", "client": "우리금융그룹 / 리스펙블랙", "date": "2026", "cat": "event", "role": "행사 스케치 촬영", "yt": "K-raAv6H6fM", "brand": "woori", "group": "finance"}, {"n": 17, "title": "뇌파로 사고 예방하는 신기술 엠브레인 | 알아볼Car EP.5", "client": "현대모비스 (모비템)", "date": "스케치", "cat": "brand", "role": "촬영", "yt": "VvUPUQdIHms", "brand": "hmobis", "group": "hyundai"}, {"n": 18, "title": "[원미닛] 0 청년 간식 차 현장 스케치", "client": "SK telecom", "date": "스케치", "cat": "event", "role": "촬영감독", "yt": "xjGdjUcfy3g", "brand": "skt", "group": "skhh"}, {"n": 19, "title": "#HD소개TEAM 사내 퀴즈배틀 (2탄)", "client": "HD현대", "date": "예능", "cat": "event", "role": "촬영감독", "yt": "MI5RiB71s8Q", "brand": "hd", "group": "skhh"}, {"n": 20, "title": "[직터뷰] 글로벌 성장의 핵심, 면세사업팀", "client": "KT&G", "date": "인터뷰", "cat": "brand", "role": "촬영감독", "yt": "L-7ik4DXNrE", "brand": "ktng", "group": "corp"}, {"n": 21, "title": "ETFN 투자클라쓰 실전 — 크레딧 채권형 ETF", "client": "메리츠증권", "date": "토크", "cat": "brand", "role": "촬영감독", "yt": "oAa8D_3rUIA", "brand": "meritz", "group": "finance"}, {"n": 22, "title": "용산에 사는 사람들 EP.02 (도요다 부장 X LS 신입)", "client": "LS그룹 (LS티비)", "date": "예능", "cat": "brand", "role": "촬영감독", "yt": "XNYY526ii38", "brand": "ls", "group": "corp"}, {"n": 23, "title": "꽃밭캐스트 EP.4 (feat. 지예은)", "client": "롯데월드", "date": "예능", "cat": "event", "role": "촬영감독", "yt": "76Q2-q0EFBw", "brand": "lotteworld", "group": "lotte"}, {"n": 24, "title": "손품발품 임장기2 EP.5 — 동탄편 (이상준)", "client": "롯데건설 (오케롯캐)", "date": "예능", "cat": "brand", "role": "촬영감독", "yt": "eaLqLJJg1Rg", "brand": "lottedev", "group": "lotte"}, {"n": 25, "title": "롯데마트 새벽딸기 수확 과정의 모든 것", "client": "롯데마트", "date": "스케치", "cat": "event", "role": "촬영감독", "yt": "Pr4trEDCmPE", "brand": "lottemart", "group": "lotte"}, {"n": 26, "title": "공항에서 집까지 '모셔드림'카 EP.01", "client": "씨엔모터스 / 몽구스 미디어 랩", "date": "2026", "cat": "brand", "role": "촬영", "yt": "tkgohE6ymtM", "brand": "cnmotors", "group": "corp"}, {"n": 27, "title": "선진 퇴근클럽 EP.01–03", "client": "선진 / 리스펙블랙", "date": "2025", "cat": "event", "role": "촬영", "yt": "QQsycKKMKMY", "brand": "seonjin", "group": "food"}], "brands": [{"key": "posco", "label": "POSCO THE SHARP", "sub": "더샵TV", "works": [2, 3, 4, 9], "group": "posco", "size": "xl"}, {"key": "hec", "label": "현대엔지니어링", "works": [5, 6], "group": "hyundai", "size": "lg"}, {"key": "lotteworld", "label": "롯데월드", "works": [23], "group": "lotte", "size": "md"}, {"key": "kbs", "label": "KBS WORLD", "works": [11, 12], "group": "broadcast", "size": "lg"}, {"key": "smclassics", "label": "SM Classics", "works": [1], "group": "broadcast", "size": "serif"}, {"key": "htrans", "label": "현대트랜시스", "works": [7], "group": "hyundai", "size": "md"}, {"key": "hanwha", "label": "한화에어로스페이스", "works": [8], "group": "skhh", "size": "md"}, {"key": "lottedev", "label": "롯데건설", "works": [24], "group": "lotte", "size": "md"}, {"key": "skt", "label": "SK telecom", "works": [18], "group": "skhh", "size": "lg"}, {"key": "kyobo", "label": "교보생명", "works": [15], "group": "finance", "size": "md"}, {"key": "hd", "label": "HD현대", "works": [19], "group": "skhh", "size": "lg"}, {"key": "lottemart", "label": "롯데마트", "works": [25], "group": "lotte", "size": "md"}, {"key": "plave", "label": "PLAVE · 더현대 서울", "works": [10], "group": "broadcast", "size": "sm"}, {"key": "hmobis", "label": "현대모비스", "works": [17], "group": "hyundai", "size": "md"}, {"key": "ktng", "label": "KT&G", "works": [20], "group": "corp", "size": "lg"}, {"key": "naver", "label": "네이버 커넥트재단", "works": [14], "group": "corp", "size": "sm"}, {"key": "meritz", "label": "메리츠증권", "works": [21], "group": "finance", "size": "md"}, {"key": "nobrand", "label": "노브랜드", "works": [13], "group": "food", "size": "md"}, {"key": "ls", "label": "LS그룹", "works": [22], "group": "corp", "size": "lg"}, {"key": "woori", "label": "우리금융그룹", "works": [16], "group": "finance", "size": "md"}, {"key": "cnmotors", "label": "씨엔모터스", "works": [26], "group": "corp", "size": "md"}, {"key": "seonjin", "label": "선진", "works": [27], "group": "food", "size": "md"}], "groups": [{"key": "all", "label": "전체", "count": 27}, {"key": "hyundai", "label": "현대", "count": 4}, {"key": "lotte", "label": "롯데", "count": 3}, {"key": "posco", "label": "포스코 더샵", "count": 4}, {"key": "skhh", "label": "SK·한화·HD", "count": 3}, {"key": "broadcast", "label": "방송·엔터", "count": 4}, {"key": "finance", "label": "금융", "count": 3}, {"key": "food", "label": "식품·유통", "count": 2}, {"key": "corp", "label": "기업·기관", "count": 4}]}</script>
   <script>
-    const WORKS = [
-      {
-        title: "SM Classics · 서울시립교향악단 '첫 눈 (Orchestra Ver.)' MV",
-        client: "SM Classics / 몽구스 미디어 랩",
-        date: "2026",
-        cat: "mv",
-        role: "B Cam Director",
-        yt: "DksdGGXeGIY"
-      },
-      {
-        title: "더샵 X 유키 구라모토 | 피아노 명곡 LIVE 플레이리스트",
-        client: "THE SHARP (더샵TV)",
-        date: "공연",
-        cat: "mv",
-        role: "촬영감독",
-        yt: "wXq2o-RCtmQ"
-      },
-      {
-        title: "더샵 집콘서트 | 김필 (Kim Feel) 라이브",
-        client: "THE SHARP (더샵TV)",
-        date: "공연",
-        cat: "mv",
-        role: "촬영감독",
-        yt: "1K1pjQXQX4E"
-      },
-      {
-        title: "더샵 집콘서트 | 펀치 (Punch) 라이브",
-        client: "THE SHARP (더샵TV)",
-        date: "공연",
-        cat: "mv",
-        role: "촬영감독",
-        yt: "1E7Q-_eCptM"
-      },
-      {
-        title: "현대엔지니어링 HEC心 STAGE | 허각 라이브",
-        client: "현대엔지니어링",
-        date: "공연",
-        cat: "mv",
-        role: "촬영감독",
-        yt: "mA4iagdv30k"
-      },
-      {
-        title: "힐스테이트 가을 라이브 | 노을 & 경서",
-        client: "현대엔지니어링",
-        date: "공연",
-        cat: "mv",
-        role: "촬영감독",
-        yt: "hnu64XWKo_Y"
-      },
-      {
-        title: "미국 자동차 시장의 핵심 거점, 현대트랜시스 미주법인",
-        client: "현대트랜시스",
-        date: "다큐",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "MAma8g-fY-4"
-      },
-      {
-        title: "Q디펜스 — K9 자주포 토크쇼",
-        client: "한화에어로스페이스",
-        date: "토크",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "vRCLgKHMKPY"
-      },
-      {
-        title: "더샵갤러리 2.0 미디어 파사드",
-        client: "THE SHARP (더샵TV)",
-        date: "스케치",
-        cat: "event",
-        role: "촬영감독",
-        yt: "GuznCZmaPyU"
-      },
-      {
-        title: "PLAVE 4th Mini Album 'Caligo Pt.2' POP-UP STORE 현장 스케치",
-        client: "THE HYUNDAI SEOUL / 몽구스 미디어 랩",
-        date: "2026",
-        cat: "event",
-        role: "현장 스케치 촬영",
-        yt: "aydElbd0z_o"
-      },
-      {
-        title: "2026 QUIZ ON KOREA [4K]",
-        client: "KBS WORLD TV",
-        date: "2026",
-        cat: "mv",
-        role: "촬영팀 참여",
-        yt: "bDn45Y9e7Sc"
-      },
-      {
-        title: "Got the Spot — 여수 EP.01",
-        client: "KBS WORLD TV",
-        date: "2026",
-        cat: "mv",
-        role: "촬영",
-        yt: "ahfzelECHWY"
-      },
-      {
-        title: "세스크멘슬 X 노브랜드 | 노코멘트 15화",
-        client: "노브랜드 / 와니니",
-        date: "2026",
-        cat: "brand",
-        role: "촬영 디렉팅",
-        yt: "XlUlBSbZqrQ"
-      },
-      {
-        title: "우리 가게에 AI가 왔다 | 빨래집사",
-        client: "네이버 커넥트재단 / 몽구스 미디어 랩",
-        date: "2026",
-        cat: "brand",
-        role: "촬영팀 참여",
-        yt: "lQH1yG450dw"
-      },
-      {
-        title: "하루잇문학 시선을 잇다 EP.01",
-        client: "교보생명 / 기글",
-        date: "2026",
-        cat: "brand",
-        role: "촬영",
-        yt: "uAz-AZeCb0Y"
-      },
-      {
-        title: "우리금융 어린이날 | 우리 드림 스포츠데이",
-        client: "우리금융그룹 / 리스펙블랙",
-        date: "2026",
-        cat: "event",
-        role: "행사 스케치 촬영",
-        yt: "K-raAv6H6fM"
-      },
-      {
-        title: "뇌파로 사고 예방하는 신기술 엠브레인 | 알아볼Car EP.5",
-        client: "현대모비스 (모비템)",
-        date: "스케치",
-        cat: "brand",
-        role: "촬영",
-        yt: "VvUPUQdIHms"
-      },
-      {
-        title: "[원미닛] 0 청년 간식 차 현장 스케치",
-        client: "SK telecom",
-        date: "스케치",
-        cat: "event",
-        role: "촬영감독",
-        yt: "xjGdjUcfy3g"
-      },
-      {
-        title: "#HD소개TEAM 사내 퀴즈배틀 (2탄)",
-        client: "HD현대",
-        date: "예능",
-        cat: "event",
-        role: "촬영감독",
-        yt: "MI5RiB71s8Q"
-      },
-      {
-        title: "[직터뷰] 글로벌 성장의 핵심, 면세사업팀",
-        client: "KT&G",
-        date: "인터뷰",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "L-7ik4DXNrE"
-      },
-      {
-        title: "ETFN 투자클라쓰 실전 — 크레딧 채권형 ETF",
-        client: "메리츠증권",
-        date: "토크",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "oAa8D_3rUIA"
-      },
-      {
-        title: "용산에 사는 사람들 EP.02 (도요다 부장 X LS 신입)",
-        client: "LS그룹 (LS티비)",
-        date: "예능",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "XNYY526ii38"
-      },
-      {
-        title: "꽃밭캐스트 EP.4 (feat. 지예은)",
-        client: "롯데월드",
-        date: "예능",
-        cat: "event",
-        role: "촬영감독",
-        yt: "76Q2-q0EFBw"
-      },
-      {
-        title: "손품발품 임장기2 EP.5 — 동탄편 (이상준)",
-        client: "롯데건설 (오케롯캐)",
-        date: "예능",
-        cat: "brand",
-        role: "촬영감독",
-        yt: "eaLqLJJg1Rg"
-      },
-      {
-        title: "롯데마트 새벽딸기 수확 과정의 모든 것",
-        client: "롯데마트",
-        date: "스케치",
-        cat: "event",
-        role: "촬영감독",
-        yt: "Pr4trEDCmPE"
-      },
-      {
-        title: "공항에서 집까지 '모셔드림'카 EP.01",
-        client: "씨엔모터스 / 몽구스 미디어 랩",
-        date: "2026",
-        cat: "brand",
-        role: "촬영",
-        yt: "tkgohE6ymtM"
-      },
-      {
-        title: "선진 퇴근클럽 EP.01–03",
-        client: "선진 / 리스펙블랙",
-        date: "2025",
-        cat: "event",
-        role: "촬영",
-        yt: "QQsycKKMKMY"
-      }
-    ];
+    const DATA = JSON.parse(document.getElementById("data").textContent);
+    const WORKS = DATA.works, BRANDS = DATA.brands, GROUPS = DATA.groups;
+    const BRAND = Object.fromEntries(BRANDS.map(b => [b.key, b]));
+    const CODE = { mv: "LIVE", brand: "BRAND", event: "EVENT" };
+    const CATLABEL = { mv: "공연·MV·방송", brand: "브랜드·커머셜", event: "기업·행사" };
+    const state = { cat: "all", group: "all", brand: null };
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>\"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;" }[c]));
+    const pad = n => String(n).padStart(2, "0");
 
-    const grid = document.getElementById("worksGrid");
-    const buttons = document.querySelectorAll(".filter-btn");
+    // ---- Client capsule wall: 22 text brands (sorted by work count)
+    const sortedBrands = BRANDS.map((b, i) => ({ ...b, _i: i })).sort((a, b) => b.works.length - a.works.length || a._i - b._i);
+    $("#wall").innerHTML = sortedBrands.map(b => {
+      const multi = b.works.length > 1;
+      const sub = b.sub ? `<span class="sub">${esc(b.sub)}</span>` : "";
+      return `<button class="pill ${multi ? "multi" : ""}" data-brand="${b.key}" type="button" title="${esc(b.label)} — 작업 ${b.works.length}편 보기">${esc(b.label)}${sub}<span class="cnt">${pad(b.works.length)}</span></button>`;
+    }).join("");
 
-    function render(filter = "all") {
-      const list = filter === "all" ? WORKS : WORKS.filter(w => w.cat === filter);
-      grid.innerHTML = list.map(w => `
-        <a class="work-card" href="https://youtu.be/${w.yt}" target="_blank" rel="noopener">
-          <div class="work-thumb">
-            <img src="https://i.ytimg.com/vi/${w.yt}/hqdefault.jpg" alt="${w.title}" loading="lazy" />
-          </div>
-          <div class="work-body">
-            <div class="work-meta">
-              <span>${w.client}</span>
-              <span>${w.date}</span>
-            </div>
-            <h3 class="work-title">${w.title}</h3>
-            <div class="work-role">${w.role}</div>
-          </div>
-        </a>
-      `).join("");
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        render(btn.dataset.filter);
-      });
+    // ---- Group chips
+    const groupsEl = $("#groups");
+    GROUPS.forEach(g => {
+      const b = document.createElement("button");
+      b.className = "chip" + (g.key === "all" ? " active" : "");
+      b.type = "button"; b.dataset.group = g.key;
+      b.innerHTML = `${g.label}<b>${pad(g.count)}</b>`;
+      groupsEl.appendChild(b);
     });
 
-    render();
+    function filtered() {
+      return WORKS.filter(w =>
+        (state.cat === "all" || w.cat === state.cat) &&
+        (state.group === "all" || w.group === state.group) &&
+        (!state.brand || w.brand === state.brand));
+    }
+    function renderWorks() {
+      const list = filtered();
+      $("#grid").innerHTML = list.length ? list.map(w => `<a class="card" href="https://youtu.be/${w.yt}" target="_blank" rel="noopener">
+        <div class="thumb" data-n="${pad(w.n)}">
+          <img src="https://i.ytimg.com/vi/${w.yt}/maxresdefault.jpg" alt="${esc(w.title)}" loading="lazy" onload="if(this.naturalWidth<=121&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${w.yt}/sddefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${w.yt}/sddefault.jpg'}else{this.style.display='none'}" />
+          <span class="num">${pad(w.n)}</span><span class="code">${CODE[w.cat]}</span>
+        </div>
+        <div class="cbody">
+          <div class="cmeta"><span class="cl">${esc(w.client)}</span><span>${esc(w.date)}</span></div>
+          <h3>${esc(w.title)}</h3>
+          <div class="cfoot"><span>${esc(w.role)}</span><span class="ar">↗</span></div>
+        </div>
+      </a>`).join("") : `<div class="empty">해당 조건의 작업이 없습니다.</div>`;
+      $("#resultCount").textContent = pad(list.length) + " WORKS" + (list.length !== WORKS.length ? " / " + WORKS.length : "");
+      $("#countSup").textContent = list.length;
+      const fs = $("#filterState");
+      if (state.brand) fs.innerHTML = `Client — ${esc(BRAND[state.brand].label)} <button class="reset" type="button" id="resetBtn">초기화 ×</button>`;
+      else if (state.group !== "all") fs.innerHTML = `Group — ${esc(GROUPS.find(g => g.key === state.group).label)} <button class="reset" type="button" id="resetBtn">초기화 ×</button>`;
+      else if (state.cat !== "all") fs.innerHTML = `Category — ${esc(CATLABEL[state.cat])} <button class="reset" type="button" id="resetBtn">초기화 ×</button>`;
+      else fs.innerHTML = ``;
+      const rb = $("#resetBtn");
+      if (rb) rb.addEventListener("click", () => { state.cat = "all"; state.group = "all"; state.brand = null; sync(); renderWorks(); });
+    }
+    function sync() {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === state.cat));
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", !state.brand && c.dataset.group === state.group));
+      document.querySelectorAll(".pill[data-brand]").forEach(c => c.classList.toggle("active", c.dataset.brand === state.brand));
+    }
+    function goWorks() { $("#works").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { state.cat = t.dataset.cat; sync(); renderWorks(); }));
+    groupsEl.addEventListener("click", e => {
+      const c = e.target.closest(".chip"); if (!c) return;
+      state.group = c.dataset.group; state.brand = null; state.cat = "all"; sync(); renderWorks(); goWorks();
+    });
+    $("#wall").addEventListener("click", e => {
+      const c = e.target.closest(".pill[data-brand]"); if (!c) return;
+      state.brand = state.brand === c.dataset.brand ? null : c.dataset.brand;
+      state.group = "all"; state.cat = "all"; sync(); renderWorks(); goWorks();
+    });
+    renderWorks();
   </script>
 </body>
 </html>
