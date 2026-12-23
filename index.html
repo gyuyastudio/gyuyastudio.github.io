@@ -141,7 +141,7 @@
       padding-top: 32px;
       border-top: 1px solid var(--dark-line);
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
     }
     .stat-num {
@@ -316,39 +316,6 @@
     .gear-strip strong { font-weight: 700; }
     .gear-strip span { color: var(--ink-2); }
 
-    /* Rates */
-    .rate-table {
-      width: 100%;
-      border-collapse: collapse;
-      border-top: 2px solid var(--ink);
-      background: var(--surface);
-    }
-    .rate-table th,
-    .rate-table td {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      font-size: 0.95rem;
-    }
-    .rate-table th {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f4f4f1;
-    }
-    .rate-table td.price {
-      font-weight: 700;
-      white-space: nowrap;
-      text-align: right;
-    }
-    .rate-table th.price { text-align: right; }
-    .rate-note {
-      margin-top: 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
     /* Contact */
     .contact-band {
       background: var(--dark);
@@ -410,7 +377,6 @@
       .hero { padding: 64px 0 56px; }
       section { padding: 56px 0; }
       .works-grid, .services-grid { grid-template-columns: 1fr; }
-      .rate-table th, .rate-table td { padding: 12px 10px; font-size: 0.88rem; }
       .contact-item { flex-direction: column; gap: 4px; }
     }
   </style>
@@ -422,7 +388,6 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#works">Works</a>
         <a href="#services">Services</a>
-        <a href="#rates">Rates</a>
         <a class="nav-cta" href="#contact">촬영 문의</a>
       </nav>
     </div>
@@ -444,16 +409,12 @@
         </div>
         <div class="hero-stats">
           <div>
-            <div class="stat-num">430+</div>
-            <div class="stat-label">누적 촬영 현장 (2024–2026)</div>
+            <div class="stat-num">SINCE 2015</div>
+            <div class="stat-label">영상 경력 (규야스튜디오 2023 설립)</div>
           </div>
           <div>
             <div class="stat-num">1–N CAM</div>
             <div class="stat-label">1인 촬영 ~ 팀 멀티캠 구성</div>
-          </div>
-          <div>
-            <div class="stat-num">SINCE 2023</div>
-            <div class="stat-label">규야스튜디오 (1인 사업자)</div>
           </div>
           <div>
             <div class="stat-num">CAPITAL FREE</div>
@@ -519,71 +480,6 @@
           <div><strong>주요 장비</strong> <span>Sony FX5 · FX3 · A7 V · DJI Osmo Action 4</span></div>
           <div><strong>서브 옵션</strong> <span>DJI Air 3S (항공촬영 인허가 별도 협의)</span></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Rates -->
-    <section id="rates">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-label">2026 Rate Guide</p>
-            <h2 class="section-title">촬영 단가 기준</h2>
-          </div>
-          <p class="section-sub">
-            B2B 파트너십 · 편집 제외 기준입니다. 회차·장비·팀 규모에 따라 맞춤 견적을 드립니다.
-          </p>
-        </div>
-
-        <table class="rate-table">
-          <thead>
-            <tr>
-              <th>구분</th>
-              <th>내용</th>
-              <th class="price">단가 (VAT 별도)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>기본 촬영 (반일)</td>
-              <td>1인 + 1캠 · 4시간 기준</td>
-              <td class="price">450,000원</td>
-            </tr>
-            <tr>
-              <td>기본 촬영 (종일)</td>
-              <td>1인 + 1캠 · 8시간 기준</td>
-              <td class="price">650,000원</td>
-            </tr>
-            <tr>
-              <td>시간 연장</td>
-              <td>기준 시간 초과 시</td>
-              <td class="price">80,000원 / 시간</td>
-            </tr>
-            <tr>
-              <td>서브 B캠 촬영감독</td>
-              <td>반일 35만 · 종일 50만</td>
-              <td class="price">350,000 ~ 500,000원</td>
-            </tr>
-            <tr>
-              <td>추가 카메라 / 조명·오디오</td>
-              <td>카메라 대당 / 조명·음향 세트 일당</td>
-              <td class="price">각 150,000원</td>
-            </tr>
-            <tr>
-              <td>현장 디렉팅</td>
-              <td>연출·현장 진행 지원</td>
-              <td class="price">150,000원 / 일</td>
-            </tr>
-            <tr>
-              <td>드론 촬영 (옵션)</td>
-              <td>1회 기준 · 인허가 별도 협의</td>
-              <td class="price">250,000원 / 회</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="rate-note">
-          ※ 인천·서울·경기 수도권 출장비 무료 (수도권 외 지역 실비 별도). 편집 및 후반 작업은 별도 협의입니다.
-        </p>
       </div>
     </section>
 
